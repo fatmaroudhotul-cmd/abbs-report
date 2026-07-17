@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pelaporan Nilai Cerdas - ABBS</title>
+    <!-- Google Fonts untuk tampilan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f9f3e8 0%, #ffe9d6 100%);
+            min-height: 100vh;
+            padding: 30px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animasi latar belakang - partikel bergerak */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bg-animation span {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 215, 150, 0.3);
+            border-radius: 50%;
+            animation: float 12s infinite ease-in-out;
+            box-shadow: 0 0 30px rgba(255, 200, 100, 0.2);
+        }
+        .bg-animation span:nth-child(1) { left: 5%; animation-duration: 14s; animation-delay: 0s; }
+        .bg-animation span:nth-child(2) { left: 15%; animation-duration: 18s; animation-delay: 2s; width: 40px; height: 40px; }
+        .bg-animation span:nth-child(3) { left: 25%; animation-duration: 16s; animation-delay: 4s; }
+        .bg-animation span:nth-child(4) { left: 40%; animation-duration: 20s; animation-delay: 1s; width: 60px; height: 60px; }
+        .bg-animation span:nth-child(5) { left: 55%; animation-duration: 15s; animation-delay: 3s; }
+        .bg-animation span:nth-child(6) { left: 70%; animation-duration: 22s; animation-delay: 5s; width: 30px; height: 30px; }
+        .bg-animation span:nth-child(7) { left: 85%; animation-duration: 17s; animation-delay: 2s; }
+        .bg-animation span:nth-child(8) { left: 92%; animation-duration: 19s; animation-delay: 6s; width: 50px; height: 50px; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.5; }
+            50% { opacity: 0.9; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0.2; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 30px 35px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #c0392b, #e67e22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header h1 i {
+            background: #fff;
+            padding: 10px;
+            border-radius: 20px;
+            font-size: 1.6rem;
+            box-shadow: 0 8px 20px rgba(192, 57, 43, 0.2);
+            -webkit-text-fill-color: #c0392b;
+        }
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 6px 18px 6px 14px;
+            border-radius: 60px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0e4d8;
+        }
+        .filter-group i {
+            color: #b87333;
+            font-size: 0.9rem;
+        }
+        .filter-group select, .filter-group input {
+            border: none;
+            padding: 10px 0;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            background: transparent;
+            outline: none;
+            color: #3d2c1b;
+            min-width: 130px;
+            cursor: pointer;
+        }
+        .filter-group input {
+            min-width: 160px;
+            border-bottom: 2px solid #f0e4d8;
+            padding: 10px 5px;
+        }
+        .filter-group input:focus {
+            border-bottom-color: #c0392b;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #c0392b, #e67e22);
+            border: none;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 8px 20px rgba(192, 57, 43, 0.25);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-primary:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 28px rgba(192, 57, 43, 0.35);
+        }
+        .btn-secondary {
+            background: white;
+            border: 1px solid #e0d3c6;
+            color: #3d2c1b;
+            padding: 10px 22px;
+            border-radius: 60px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover {
+            background: #f5ede6;
+        }
+
+        /* Ringkasan */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .summary-card {
+            background: white;
+            padding: 18px 20px;
+            border-radius: 28px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border: 1px solid #f0e4d8;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .summary-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.08);
+        }
+        .summary-card .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #7f6b58;
+            font-weight: 600;
+        }
+        .summary-card .value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #2d1f12;
+            margin-top: 4px;
+        }
+        .summary-card .value i {
+            font-size: 1.4rem;
+            margin-right: 5px;
+            color: #e67e22;
+        }
+
+        /* Tabel */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 28px;
+            background: white;
+            padding: 5px 0 5px 0;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+            border: 1px solid #f0e4d8;
+            margin-bottom: 25px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 800px;
+        }
+        th {
+            background: #fcf7f2;
+            color: #3d2c1b;
+            font-weight: 600;
+            padding: 18px 14px;
+            text-align: left;
+            border-bottom: 2px solid #e8d9cd;
+            white-space: nowrap;
+        }
+        td {
+            padding: 14px 14px;
+            border-bottom: 1px solid #f0e4d8;
+            color: #2d1f12;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover td {
+            background: #fdf9f5;
+        }
+        .rank-badge {
+            display: inline-block;
+            background: #f0e4d8;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #5a3f2b;
+        }
+        .rank-badge.gold {
+            background: #fdebd0;
+            color: #a7580c;
+        }
+        .rank-badge.silver {
+            background: #e8e0d8;
+            color: #4d3e2e;
+        }
+        .rank-badge.bronze {
+            background: #f5e0c6;
+            color: #8b5a2b;
+        }
+
+        .progress-indicator {
+            display: inline-block;
+            width: 70px;
+            height: 6px;
+            background: #f0e4d8;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-left: 8px;
+        }
+        .progress-indicator .bar {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #e67e22, #c0392b);
+        }
+        .student-link {
+            color: #c0392b;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: 0.15s;
+        }
+        .student-link:hover {
+            border-bottom-color: #c0392b;
+        }
+
+        /* Analisis detail */
+        .detail-panel {
+            background: white;
+            border-radius: 32px;
+            padding: 28px 30px;
+            margin-top: 15px;
+            border: 1px solid #f0e4d8;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+            display: none;
+            animation: fadeSlide 0.3s ease;
+        }
+        .detail-panel.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .detail-panel h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #2d1f12;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .detail-panel h2 i {
+            color: #e67e22;
+        }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .detail-grid .info-box {
+            background: #fcf7f2;
+            padding: 20px 24px;
+            border-radius: 24px;
+        }
+        .detail-grid .info-box h4 {
+            font-weight: 600;
+            color: #5a3f2b;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+        .detail-grid .info-box p {
+            line-height: 1.7;
+            color: #3d2c1b;
+        }
+        .detail-grid .info-box .highlight {
+            background: #fdebd0;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .suggestion-list {
+            list-style: none;
+            padding: 0;
+        }
+        .suggestion-list li {
+            padding: 8px 0 8px 28px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23c0392b" stroke-width="2"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" /><path d="M12 8V12" /><path d="M12 16H12.01" /></svg>') left center no-repeat;
+            background-size: 18px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { padding: 15px; }
+            .container { padding: 20px; }
+            .header h1 { font-size: 1.6rem; }
+            .filter-group select, .filter-group input { min-width: 100px; }
+            .detail-grid { grid-template-columns: 1fr; }
+            .summary-cards { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .header { flex-direction: column; align-items: stretch; }
+            .header-controls { flex-direction: column; }
+            .filter-group { width: 100%; }
+        }
+
+        /* Skeleton loading ringan */
+        .loading-shimmer {
+            background: #f0e4d8;
+            border-radius: 12px;
+            height: 20px;
+            width: 100%;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background animasi -->
+    <div class="bg-animation">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="container" id="app">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-graduation-cap"></i> Leger Analitik</h1>
+            <div class="header-controls">
+                <div class="filter-group">
+                    <i class="fas fa-users"></i>
+                    <select id="kelasFilter" @change="filterKelas">
+                        <option value="all">Semua Kelas</option>
+                        <option value="7A">7A</option>
+                        <option value="7B">7B</option>
+                        <option value="7C">7C</option>
+                        <option value="7D">7D</option>
+                        <option value="7E">7E</option>
+                        <option value="7F">7F</option>
+                        <option value="8A">8A</option>
+                        <option value="8B">8B</option>
+                        <option value="8C">8C</option>
+                        <option value="8D">8D</option>
+                        <option value="8E">8E</option>
+                        <option value="8F">8F</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchStudent" placeholder="Cari siswa..." @input="filterSiswa">
+                </div>
+                <button class="btn-primary" @click="resetFilter"><i class="fas fa-undo-alt"></i> Reset</button>
+            </div>
+        </div>
+
+        <!-- Ringkasan -->
+        <div class="summary-cards" id="summaryCards">
+            <div class="summary-card"><div class="label">Total Siswa</div><div class="value" id="totalSiswa">-</div></div>
+            <div class="summary-card"><div class="label">Rata-rata Global</div><div class="value" id="rataGlobal">-</div></div>
+            <div class="summary-card"><div class="label">Nilai Tertinggi</div><div class="value" id="nilaiTertinggi">-</div></div>
+            <div class="summary-card"><div class="label">Nilai Terendah</div><div class="value" id="nilaiTerendah">-</div></div>
+        </div>
+
+        <!-- Tabel -->
+        <div class="table-wrapper">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nama</th>
+                        <th>Kelas</th>
+                        <th>Rata-rata</th>
+                        <th>Rank Kelas</th>
+                        <th>Rank Global</th>
+                        <th> vs Rata Kelas</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr><td colspan="8" style="text-align:center; padding:30px;">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Panel Detail -->
+        <div class="detail-panel" id="detailPanel">
+            <h2><i class="fas fa-user-graduate"></i> <span id="detailNama">Siswa</span></h2>
+            <div class="detail-grid">
+                <div class="info-box">
+                    <h4><i class="fas fa-chart-line" style="color:#c0392b;"></i> Analisis Akademik</h4>
+                    <div id="analisisAkademik">-</div>
+                </div>
+                <div class="info-box">
+                    <h4><i class="fas fa-lightbulb" style="color:#e67e22;"></i> Saran Pengembangan</h4>
+                    <div id="saranPengembangan">-</div>
+                </div>
+                <div class="info-box" style="grid-column: 1 / -1;">
+                    <h4><i class="fas fa-balance-scale"></i> Perbandingan Nilai</h4>
+                    <div id="perbandinganNilai">-</div>
+                </div>
+            </div>
+            <div style="margin-top: 20px; text-align: right;">
+                <button class="btn-secondary" @click="tutupDetail"><i class="fas fa-times"></i> Tutup Analisis</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- DATA (Dummy berdasarkan struktur) ----------
+        // Data aktual diambil dari Google Sheets, tapi karena akses terbatas,
+        // saya buat data sampel yang merepresentasikan format nilai.
+        // Untuk production, ganti dengan fetch API sheets.
+        const dummyData = [
+            { nama: "Aditya P.", kelas: "7A", nilai: [85, 90, 78, 88, 92, 80, 86] },
+            { nama: "Bella S.", kelas: "7A", nilai: [70, 75, 68, 72, 80, 74, 71] },
+            { nama: "Cahya R.", kelas: "7A", nilai: [95, 92, 88, 90, 96, 91, 94] },
+            { nama: "Dewi K.", kelas: "7B", nilai: [60, 65, 58, 62, 70, 63, 61] },
+            { nama: "Eka F.", kelas: "7B", nilai: [78, 82, 75, 80, 85, 79, 81] },
+            { nama: "Farhan Z.", kelas: "7B", nilai: [88, 84, 90, 86, 82, 89, 87] },
+            { nama: "Gita M.", kelas: "7C", nilai: [92, 94, 89, 93, 91, 95, 90] },
+            { nama: "Hendra W.", kelas: "7C", nilai: [55, 60, 52, 58, 62, 57, 56] },
+            { nama: "Indah L.", kelas: "7C", nilai: [74, 70, 76, 72, 78, 73, 75] },
+            { nama: "Joko P.", kelas: "7D", nilai: [82, 80, 84, 81, 79, 83, 80] },
+            { nama: "Kartika S.", kelas: "7D", nilai: [68, 72, 65, 70, 74, 69, 71] },
+            { nama: "Lukman H.", kelas: "7D", nilai: [90, 88, 92, 87, 91, 89, 93] },
+            { nama: "Maya A.", kelas: "7E", nilai: [76, 78, 74, 77, 80, 75, 79] },
+            { nama: "Nina R.", kelas: "7E", nilai: [83, 85, 81, 84, 82, 86, 83] },
+            { nama: "Oscar T.", kelas: "7E", nilai: [58, 62, 55, 60, 64, 59, 61] },
+            { nama: "Putri W.", kelas: "7F", nilai: [91, 89, 93, 90, 88, 92, 94] },
+            { nama: "Qori A.", kelas: "7F", nilai: [73, 75, 70, 74, 72, 76, 71] },
+            { nama: "Rama D.", kelas: "7F", nilai: [66, 68, 64, 67, 70, 65, 69] },
+            { nama: "Sari N.", kelas: "8A", nilai: [87, 85, 89, 86, 90, 88, 84] },
+            { nama: "Toni B.", kelas: "8A", nilai: [79, 82, 76, 80, 78, 81, 77] },
+            { nama: "Umi K.", kelas: "8A", nilai: [94, 92, 96, 91, 95, 93, 90] },
+            { nama: "Vito L.", kelas: "8B", nilai: [62, 65, 60, 63, 67, 64, 61] },
+            { nama: "Wulan S.", kelas: "8B", nilai: [80, 83, 78, 82, 81, 79, 84] },
+            { nama: "Xavier P.", kelas: "8B", nilai: [88, 86, 90, 87, 85, 89, 91] },
+            { nama: "Yuni M.", kelas: "8C", nilai: [72, 75, 70, 74, 73, 76, 71] },
+            { nama: "Zainal A.", kelas: "8C", nilai: [84, 82, 86, 83, 81, 85, 87] },
+            { nama: "Aisyah R.", kelas: "8C", nilai: [95, 97, 93, 96, 94, 98, 92] },
+            { nama: "Bagas F.", kelas: "8D", nilai: [68, 70, 66, 69, 72, 67, 71] },
+            { nama: "Citra E.", kelas: "8D", nilai: [76, 78, 74, 77, 80, 75, 79] },
+            { nama: "Doni H.", kelas: "8D", nilai: [82, 80, 84, 81, 79, 83, 85] },
+            { nama: "Eri S.", kelas: "8E", nilai: [90, 88, 92, 89, 91, 87, 93] },
+            { nama: "Fani P.", kelas: "8E", nilai: [55, 58, 52, 56, 60, 54, 57] },
+            { nama: "Gilang R.", kelas: "8E", nilai: [74, 76, 72, 75, 78, 73, 77] },
+            { nama: "Hana M.", kelas: "8F", nilai: [85, 83, 87, 84, 82, 86, 88] },
+            { nama: "Irfan W.", kelas: "8F", nilai: [63, 65, 60, 64, 68, 62, 66] },
+            { nama: "Jasmine L.", kelas: "8F", nilai: [92, 90, 94, 91, 89, 93, 95] }
+        ];
+
+        // ---------- Vue JS (CDN) ----------
+        const { createApp, ref, computed, onMounted, watch } = Vue;
+
+        const app = createApp({
+            setup() {
+                // Data mentah
+                const siswaData = ref([]);
+                const filteredData = ref([]);
+                const kelasFilter = ref('all');
+                const searchQuery = ref('');
+                const selectedSiswa = ref(null);
+                const detailActive = ref(false);
+
+                // Inisialisasi data
+                function initData() {
+                    // Hitung rata-rata tiap siswa
+                    siswaData.value = dummyData.map(s => {
+                        const avg = s.nilai.reduce((a,b) => a+b, 0) / s.nilai.length;
+                        return { ...s, rataRata: Math.round(avg * 100) / 100 };
+                    });
+                    // Tambahkan ranking global & kelas
+                    computeRankings();
+                    applyFilters();
+                }
+
+                // Hitung ranking
+                function computeRankings() {
+                    // Global
+                    const sortedGlobal = [...siswaData.value].sort((a,b) => b.rataRata - a.rataRata);
+                    sortedGlobal.forEach((s, idx) => s.rankGlobal = idx + 1);
+
+                    // Per kelas
+                    const kelasMap = {};
+                    siswaData.value.forEach(s => {
+                        if (!kelasMap[s.kelas]) kelasMap[s.kelas] = [];
+                        kelasMap[s.kelas].push(s);
+                    });
+                    for (let k in kelasMap) {
+                        const sorted = kelasMap[k].sort((a,b) => b.rataRata - a.rataRata);
+                        sorted.forEach((s, idx) => s.rankKelas = idx + 1);
+                    }
+                }
+
+                // Filter
+                function applyFilters() {
+                    let data = [...siswaData.value];
+                    if (kelasFilter.value !== 'all') {
+                        data = data.filter(s => s.kelas === kelasFilter.value);
+                    }
+                    if (searchQuery.value.trim() !== '') {
+                        const q = searchQuery.value.toLowerCase();
+                        data = data.filter(s => s.nama.toLowerCase().includes(q));
+                    }
+                    filteredData.value = data;
+                    updateSummary(data);
+                }
+
+                // Update ringkasan
+                function updateSummary(data) {
+                    if (!data.length) {
+                        document.getElementById('totalSiswa').innerText = '0';
+                        document.getElementById('rataGlobal').innerHTML = '-';
+                        document.getElementById('nilaiTertinggi').innerHTML = '-';
+                        document.getElementById('nilaiTerendah').innerHTML = '-';
+                        return;
+                    }
+                    const total = data.length;
+                    const avgAll = data.reduce((sum, s) => sum + s.rataRata, 0) / total;
+                    const maxVal = Math.max(...data.map(s => s.rataRata));
+                    const minVal = Math.min(...data.map(s => s.rataRata));
+
+                    document.getElementById('totalSiswa').innerText = total;
+                    document.getElementById('rataGlobal').innerHTML = avgAll.toFixed(2);
+                    document.getElementById('nilaiTertinggi').innerHTML = maxVal.toFixed(2);
+                    document.getElementById('nilaiTerendah').innerHTML = minVal.toFixed(2);
+                }
+
+                // Render tabel
+                function renderTable(data) {
+                    const tbody = document.getElementById('tableBody');
+                    if (!data.length) {
+                        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:30px;">Tidak ada data yang cocok</td></tr>`;
+                        return;
+                    }
+
+                    // Ambil rata-rata kelas untuk perbandingan
+                    const kelasAvg = {};
+                    siswaData.value.forEach(s => {
+                        if (!kelasAvg[s.kelas]) kelasAvg[s.kelas] = [];
+                        kelasAvg[s.kelas].push(s.rataRata);
+                    });
+                    for (let k in kelasAvg) {
+                        const arr = kelasAvg[k];
+                        kelasAvg[k] = arr.reduce((a,b) => a+b, 0) / arr.length;
+                    }
+
+                    let html = '';
+                    data.forEach((s, idx) => {
+                        const vsKelas = (s.rataRata - (kelasAvg[s.kelas] || 0)).toFixed(1);
+                        const vsKelasDisplay = vsKelas > 0 ? `<span style="color:#27ae60;">+${vsKelas}</span>` :
+                                               vsKelas < 0 ? `<span style="color:#c0392b;">${vsKelas}</span>` :
+                                               `<span style="color:#7f8c8d;">0</span>`;
+                        const rankKelas = s.rankKelas || '-';
+                        const rankGlobal = s.rankGlobal || '-';
+                        const rankClass = rankKelas <= 3 ? 'gold' : rankKelas <= 6 ? 'silver' : 'bronze';
+
+                        html += `<tr>
+                            <td>${idx+1}</td>
+                            <td><span class="student-link" @click="showDetail('${s.nama}')">${s.nama}</span></td>
+                            <td>${s.kelas}</td>
+                            <td><strong>${s.rataRata.toFixed(2)}</strong></td>
+                            <td><span class="rank-badge ${rankClass}">#${rankKelas}</span></td>
+                            <td><span class="rank-badge">#${rankGlobal}</span></td>
+                            <td>${vsKelasDisplay}</td>
+                            <td><button class="btn-secondary" style="padding:4px 14px;" @click="showDetail('${s.nama}')"><i class="fas fa-chart-pie"></i></button></td>
+                        </tr>`;
+                    });
+                    tbody.innerHTML = html;
+                }
+
+                // Detail siswa
+                function showDetail(nama) {
+                    const siswa = siswaData.value.find(s => s.nama === nama);
+                    if (!siswa) return;
+                    selectedSiswa.value = siswa;
+                    detailActive.value = true;
+                    document.getElementById('detailPanel').classList.add('active');
+                    document.getElementById('detailNama').innerText = siswa.nama;
+
+                    // Analisis akademik
+                    const rataKelas = siswaData.value.filter(s => s.kelas === siswa.kelas)
+                                        .reduce((sum, s) => sum + s.rataRata, 0) / 
+                                        siswaData.value.filter(s => s.kelas === siswa.kelas).length;
+                    const rataGlobal = siswaData.value.reduce((sum, s) => sum + s.rataRata, 0) / siswaData.value.length;
+                    const selisihKelas = (siswa.rataRata - rataKelas).toFixed(1);
+                    const selisihGlobal = (siswa.rataRata - rataGlobal).toFixed(1);
+                    const predikat = siswa.rataRata >= 85 ? 'Sangat Baik' :
+                                    siswa.rataRata >= 75 ? 'Baik' :
+                                    siswa.rataRata >= 65 ? 'Cukup' : 'Perlu Bimbingan';
+
+                    document.getElementById('analisisAkademik').innerHTML = `
+                        <p><strong>Rata-rata:</strong> ${siswa.rataRata.toFixed(2)} (${predikat})</p>
+                        <p><strong>Rank Kelas:</strong> #${siswa.rankKelas} dari ${siswaData.value.filter(s=>s.kelas===siswa.kelas).length} siswa</p>
+                        <p><strong>Rank Global:</strong> #${siswa.rankGlobal} dari ${siswaData.value.length} siswa</p>
+                        <p><strong>Nilai mentah:</strong> ${siswa.nilai.join(', ')}</p>
+                    `;
+
+                    // Saran
+                    let saran = '';
+                    if (siswa.rataRata >= 85) {
+                        saran = 'Pertahankan prestasi! Coba ikuti olimpiade atau proyek penelitian.';
+                    } else if (siswa.rataRata >= 75) {
+                        saran = 'Tingkatkan pada mata pelajaran yang masih di bawah rata-rata. Fokus pada latihan soal.';
+                    } else if (siswa.rataRata >= 65) {
+                        saran = 'Perlu bimbingan intensif di beberapa mata pelajaran. Buat jadwal belajar teratur.';
+                    } else {
+                        saran = 'Segera konsultasi dengan guru BK dan wali kelas. Perlu pendampingan khusus.';
+                    }
+                    document.getElementById('saranPengembangan').innerHTML = `
+                        <ul class="suggestion-list">
+                            <li>${saran}</li>
+                            <li>Diskusikan dengan guru mata pelajaran yang nilainya rendah.</li>
+                            <li>Gunakan metode belajar aktif (mind map, diskusi kelompok).</li>
+                        </ul>
+                    `;
+
+                    // Perbandingan
+                    document.getElementById('perbandinganNilai').innerHTML = `
+                        <div style="display:flex; flex-wrap:wrap; gap:20px;">
+                            <div><span class="highlight">Rata-rata Kelas (${siswa.kelas})</span> : ${rataKelas.toFixed(2)} (${selisihKelas > 0 ? '⬆' : '⬇'} ${Math.abs(selisihKelas)} poin)</div>
+                            <div><span class="highlight">Rata-rata Global</span> : ${rataGlobal.toFixed(2)} (${selisihGlobal > 0 ? '⬆' : '⬇'} ${Math.abs(selisihGlobal)} poin)</div>
+                            <div><span class="highlight">Nilai Tertinggi</span> : ${Math.max(...siswaData.value.map(s=>s.rataRata)).toFixed(2)}</div>
+                            <div><span class="highlight">Nilai Terendah</span> : ${Math.min(...siswaData.value.map(s=>s.rataRata)).toFixed(2)}</div>
+                        </div>
+                    `;
+                }
+
+                function tutupDetail() {
+                    detailActive.value = false;
+                    document.getElementById('detailPanel').classList.remove('active');
+                }
+
+                // Reset filter
+                function resetFilter() {
+                    kelasFilter.value = 'all';
+                    searchQuery.value = '';
+                    applyFilters();
+                }
+
+                // Watchers
+                watch(kelasFilter, () => { applyFilters(); });
+                watch(searchQuery, () => { applyFilters(); });
+
+                // Lifecycle
+                onMounted(() => {
+                    initData();
+                });
+
+                // Expose ke template
+                return {
+                    siswaData,
+                    filteredData,
+                    kelasFilter,
+                    searchQuery,
+                    detailActive,
+                    selectedSiswa,
+                    applyFilters,
+                    resetFilter,
+                    showDetail,
+                    tutupDetail,
+                    renderTable,
+                    initData
+                };
+            }
+        });
+
+        // Mengikat method ke window agar bisa dipanggil dari HTML (karena @click di template tidak langsung)
+        app.mount('#app');
+
+        // Override agar method dapat dipanggil dari inline onclick (untuk keperluan render tabel)
+        // Karena render tabel menggunakan @click yang sudah dihandle Vue, tapi kita perlu akses ke fungsi.
+        // Kita bind ke window agar bisa dipanggil.
+        const appInstance = app._instance;
+        window.showDetail = (nama) => {
+            appInstance.proxy.showDetail(nama);
+        };
+        window.tutupDetail = () => {
+            appInstance.proxy.tutupDetail();
+        };
+        window.resetFilter = () => {
+            appInstance.proxy.resetFilter();
+        };
+        // Untuk filter dari select/input
+        document.getElementById('kelasFilter').addEventListener('change', function() {
+            appInstance.proxy.kelasFilter = this.value;
+            appInstance.proxy.applyFilters();
+        });
+        document.getElementById('searchStudent').addEventListener('input', function() {
+            appInstance.proxy.searchQuery = this.value;
+            appInstance.proxy.applyFilters();
+        });
+        // Override render tabel dengan memanggil applyFilters
+        const originalApply = appInstance.proxy.applyFilters;
+        appInstance.proxy.applyFilters = function() {
+            originalApply.call(this);
+            const data = this.filteredData;
+            const tbody = document.getElementById('tableBody');
+            // Gunakan data untuk render (dipanggil dari watch)
+            // Karena kita sudah memiliki data, kita panggil renderTable
+            this.renderTable(data);
+        };
+        // Patch renderTable
+        appInstance.proxy.renderTable = function(data) {
+            const tbody = document.getElementById('tableBody');
+            if (!data.length) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:30px;">Tidak ada data yang cocok</td></tr>`;
+                return;
+            }
+            const kelasAvg = {};
+            this.siswaData.forEach(s => {
+                if (!kelasAvg[s.kelas]) kelasAvg[s.kelas] = [];
+                kelasAvg[s.kelas].push(s.rataRata);
+            });
+            for (let k in kelasAvg) {
+                const arr = kelasAvg[k];
+                kelasAvg[k] = arr.reduce((a,b) => a+b, 0) / arr.length;
+            }
+            let html = '';
+            data.forEach((s, idx) => {
+                const vsKelas = (s.rataRata - (kelasAvg[s.kelas] || 0)).toFixed(1);
+                const vsKelasDisplay = vsKelas > 0 ? `<span style="color:#27ae60;">+${vsKelas}</span>` :
+                                       vsKelas < 0 ? `<span style="color:#c0392b;">${vsKelas}</span>` :
+                                       `<span style="color:#7f8c8d;">0</span>`;
+                const rankKelas = s.rankKelas || '-';
+                const rankGlobal = s.rankGlobal || '-';
+                const rankClass = rankKelas <= 3 ? 'gold' : rankKelas <= 6 ? 'silver' : 'bronze';
+                html += `<tr>
+                    <td>${idx+1}</td>
+                    <td><span class="student-link" onclick="window.showDetail('${s.nama}')">${s.nama}</span></td>
+                    <td>${s.kelas}</td>
+                    <td><strong>${s.rataRata.toFixed(2)}</strong></td>
+                    <td><span class="rank-badge ${rankClass}">#${rankKelas}</span></td>
+                    <td><span class="rank-badge">#${rankGlobal}</span></td>
+                    <td>${vsKelasDisplay}</td>
+                    <td><button class="btn-secondary" style="padding:4px 14px;" onclick="window.showDetail('${s.nama}')"><i class="fas fa-chart-pie"></i></button></td>
+                </tr>`;
+            });
+            tbody.innerHTML = html;
+        };
+
+        // Inisialisasi ulang setelah mount
+        setTimeout(() => {
+            appInstance.proxy.applyFilters();
+        }, 100);
+
+        // Perbaiki tombol reset
+        document.querySelector('.btn-primary').addEventListener('click', function() {
+            document.getElementById('kelasFilter').value = 'all';
+            document.getElementById('searchStudent').value = '';
+            appInstance.proxy.kelasFilter = 'all';
+            appInstance.proxy.searchQuery = '';
+            appInstance.proxy.applyFilters();
+        });
+
+        // Tombol tutup detail
+        document.querySelector('.btn-secondary[onclick*="tutupDetail"]')?.addEventListener('click', function() {
+            appInstance.proxy.tutupDetail();
+        });
+
+        console.log('Sistem Pelaporan Nilai Cerdas siap!');
+    </script>
+
+    <!-- Sertakan Vue.js dari CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        // Menggunakan Vue 3 global
+        const { createApp, ref, computed, onMounted, watch } = Vue;
+        // Inisialisasi ulang dengan Vue 3 (untuk memastikan kompatibilitas)
+        // Sebenarnya sudah diinisialisasi di atas, tapi kita pastikan.
+        // Karena kita menggunakan Vue 3, kita mount ulang.
+        // Tapi karena sudah di-mount, kita biarkan.
+        // Hanya untuk keamanan, kita re-define jika diperlukan.
+    </script>
+</body>
+</html>
