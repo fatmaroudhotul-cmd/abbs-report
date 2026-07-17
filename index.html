@@ -187,6 +187,9 @@
             background: #c0392b;
             transform: scale(1.05);
         }
+        .btn-detail.active {
+            background: #c0392b;
+        }
 
         .summary-cards {
             display: grid;
@@ -276,9 +279,6 @@
         .rank-badge.silver { background: #e8e0d8; color: #4d3e2e; }
         .rank-badge.bronze { background: #f5e0c6; color: #8b5a2b; }
         .rank-badge.jenjang { background: #d5e8f5; color: #1a5276; }
-        .rank-badge.top1 { background: #fdebd0; color: #a7580c; font-size: 0.8rem; padding: 2px 14px; }
-        .rank-badge.top2 { background: #e8e0d8; color: #4d3e2e; font-size: 0.8rem; padding: 2px 14px; }
-        .rank-badge.top3 { background: #f5e0c6; color: #8b5a2b; font-size: 0.8rem; padding: 2px 14px; }
 
         .student-link {
             color: #c0392b;
@@ -292,74 +292,86 @@
             border-bottom-color: #c0392b;
         }
 
-        .detail-panel {
-            background: white;
-            border-radius: 28px;
-            padding: 24px 28px;
-            margin-top: 15px;
-            border: 1px solid #f0e4d8;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
-            display: none;
+        /* Detail row - expand di bawah baris */
+        .detail-row {
+            background: #fcf7f2;
+            border-bottom: 2px solid #e8d9cd;
+        }
+        .detail-row td {
+            padding: 0;
+        }
+        .detail-content {
+            padding: 20px 24px;
             animation: fadeSlide 0.3s ease;
         }
-        .detail-panel.active {
-            display: block;
-        }
         @keyframes fadeSlide {
-            0% { opacity: 0; transform: translateY(12px); }
+            0% { opacity: 0; transform: translateY(-8px); }
             100% { opacity: 1; transform: translateY(0); }
         }
-        .detail-panel h2 {
-            font-size: 1.5rem;
+        .detail-content h3 {
+            font-size: 1rem;
             font-weight: 600;
             color: #2d1f12;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
-        .detail-panel h2 i {
+        .detail-content h3 i {
             color: #e67e22;
         }
-        .detail-grid {
+        .detail-content .detail-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            margin-top: 16px;
+            gap: 16px;
+            margin-top: 10px;
         }
-        .detail-grid .info-box {
-            background: #fcf7f2;
-            padding: 18px 22px;
-            border-radius: 20px;
+        .detail-content .info-box {
+            background: white;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid #f0e4d8;
         }
-        .detail-grid .info-box h4 {
+        .detail-content .info-box h4 {
             font-weight: 600;
             color: #5a3f2b;
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-            letter-spacing: 0.3px;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
         }
-        .detail-grid .info-box p {
-            line-height: 1.6;
+        .detail-content .info-box p {
+            line-height: 1.5;
             color: #3d2c1b;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
-        .detail-grid .info-box .highlight {
+        .detail-content .info-box .highlight {
             background: #fdebd0;
             padding: 2px 10px;
             border-radius: 16px;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
         }
-        .suggestion-list {
+        .detail-content .suggestion-list {
             list-style: none;
             padding: 0;
         }
-        .suggestion-list li {
-            padding: 6px 0 6px 26px;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23c0392b" stroke-width="2"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" /><path d="M12 8V12" /><path d="M12 16H12.01" /></svg>') left center no-repeat;
-            background-size: 16px;
-            font-size: 0.9rem;
+        .detail-content .suggestion-list li {
+            padding: 4px 0 4px 24px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%23c0392b" stroke-width="2"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" /><path d="M12 8V12" /><path d="M12 16H12.01" /></svg>') left center no-repeat;
+            background-size: 14px;
+            font-size: 0.85rem;
+        }
+        .detail-content .mapel-tag {
+            display: inline-block;
+            background: #f0e4d8;
+            padding: 2px 10px;
+            border-radius: 16px;
+            font-size: 0.7rem;
+            color: #3d2c1b;
+            margin: 2px;
+        }
+        .detail-content .close-detail-btn {
+            margin-top: 12px;
+            text-align: right;
         }
         .jenjang-badge {
             display: inline-block;
@@ -370,6 +382,18 @@
             font-size: 0.65rem;
             font-weight: 600;
             letter-spacing: 0.5px;
+        }
+        .progress-bar-bg {
+            background: #f0e4d8;
+            height: 6px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #e67e22, #c0392b);
         }
 
         /* Ranking Sections */
@@ -403,7 +427,7 @@
         .ranking-section .rank-item {
             display: flex;
             justify-content: space-between;
-            padding: 6px 0;
+            padding: 5px 0;
             border-bottom: 1px solid #f5ede6;
             font-size: 0.85rem;
         }
@@ -428,38 +452,27 @@
             font-weight: 600;
             color: #2d1f12;
         }
-        .ranking-section .rank-item.top1 { background: #fdebd0; border-radius: 8px; padding: 6px 10px; margin: 2px 0; }
-        .ranking-section .rank-item.top2 { background: #f5f0eb; border-radius: 8px; padding: 6px 10px; margin: 2px 0; }
-        .ranking-section .rank-item.top3 { background: #f5ede6; border-radius: 8px; padding: 6px 10px; margin: 2px 0; }
-        .ranking-section .rank-item .medal {
-            font-size: 1.1rem;
-            margin-right: 6px;
-        }
-        .ranking-section .scrollable {
-            max-height: 400px;
-            overflow-y: auto;
-        }
-        .ranking-section .scrollable::-webkit-scrollbar {
-            width: 4px;
-        }
-        .ranking-section .scrollable::-webkit-scrollbar-thumb {
-            background: #e0d3c6;
-            border-radius: 10px;
-        }
+        .ranking-section .rank-item.top1 { background: #fdebd0; border-radius: 8px; padding: 5px 10px; margin: 2px 0; }
+        .ranking-section .rank-item.top2 { background: #f5f0eb; border-radius: 8px; padding: 5px 10px; margin: 2px 0; }
+        .ranking-section .rank-item.top3 { background: #f5ede6; border-radius: 8px; padding: 5px 10px; margin: 2px 0; }
+        .ranking-section .rank-item .medal { font-size: 1rem; margin-right: 4px; }
+        .ranking-section .scrollable { max-height: 350px; overflow-y: auto; }
+        .ranking-section .scrollable::-webkit-scrollbar { width: 4px; }
+        .ranking-section .scrollable::-webkit-scrollbar-thumb { background: #e0d3c6; border-radius: 10px; }
 
         .tab-buttons {
             display: flex;
-            gap: 8px;
-            margin-bottom: 12px;
+            gap: 6px;
+            margin-bottom: 10px;
             flex-wrap: wrap;
         }
         .tab-btn {
-            padding: 6px 18px;
+            padding: 4px 14px;
             border-radius: 30px;
             border: 1px solid #e0d3c6;
             background: white;
             font-weight: 500;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             cursor: pointer;
             transition: all 0.2s;
             color: #5a3f2b;
@@ -480,7 +493,7 @@
             .header h1 i { padding: 8px; font-size: 1.2rem; }
             .filter-group select, .filter-group input { min-width: 90px; font-size: 0.8rem; }
             .filter-group { padding: 4px 12px; }
-            .detail-grid { grid-template-columns: 1fr; }
+            .detail-content .detail-grid { grid-template-columns: 1fr; }
             .summary-cards { grid-template-columns: 1fr 1fr; }
             .ranking-sections { grid-template-columns: 1fr; }
             .btn-primary { padding: 6px 16px; font-size: 0.8rem; }
@@ -549,7 +562,6 @@
 
         <!-- Ranking Sections -->
         <div class="ranking-sections">
-            <!-- Top 5 per Kelas -->
             <div class="ranking-section">
                 <h3><i class="fas fa-trophy"></i> 🏆 5 Besar per Kelas</h3>
                 <div class="tab-buttons">
@@ -559,8 +571,6 @@
                     <div style="text-align:center; color:#7f6b58; padding:20px;">Pilih kelas di atas</div>
                 </div>
             </div>
-
-            <!-- Ranking Paralel Lengkap -->
             <div class="ranking-section">
                 <h3><i class="fas fa-list-ol"></i> Peringkat Paralel</h3>
                 <div class="tab-buttons">
@@ -570,28 +580,6 @@
                 <div id="paralelContainer">
                     <div style="text-align:center; color:#7f6b58; padding:20px;">Pilih jenjang di atas</div>
                 </div>
-            </div>
-        </div>
-
-        <!-- Detail Panel -->
-        <div class="detail-panel" :class="{ active: detailActive }">
-            <h2><i class="fas fa-user-graduate"></i> <span id="detailNama">Siswa</span></h2>
-            <div class="detail-grid">
-                <div class="info-box">
-                    <h4><i class="fas fa-chart-line" style="color:#c0392b;"></i> Analisis Akademik</h4>
-                    <div id="analisisAkademik">-</div>
-                </div>
-                <div class="info-box">
-                    <h4><i class="fas fa-lightbulb" style="color:#e67e22;"></i> Saran Pengembangan</h4>
-                    <div id="saranPengembangan">-</div>
-                </div>
-                <div class="info-box" style="grid-column: 1 / -1;">
-                    <h4><i class="fas fa-balance-scale"></i> Perbandingan Nilai</h4>
-                    <div id="perbandinganNilai">-</div>
-                </div>
-            </div>
-            <div style="margin-top: 16px; text-align: right;">
-                <button class="btn-secondary" @click="tutupDetail"><i class="fas fa-times"></i> Tutup Analisis</button>
             </div>
         </div>
     </div>
@@ -989,8 +977,7 @@
                 const filteredData = ref([]);
                 const kelasFilter = ref('all');
                 const searchQuery = ref('');
-                const detailActive = ref(false);
-                const selectedSiswa = ref(null);
+                const detailActive = ref(null); // store nama siswa yang sedang aktif
                 const kelasList = ref([]);
                 const topKelas = ref('7A');
                 const paralelJenjang = ref('7');
@@ -1105,20 +1092,113 @@
                         const rankParalel = s.rankParalel || '-';
                         const rankClass = rankKelas <= 3 ? 'gold' : rankKelas <= 6 ? 'silver' : 'bronze';
                         const jenjangLabel = s.jenjang === '7' ? 'Kelas 7' : 'Kelas 8';
+                        const isOpen = detailActive.value === s.nama;
 
                         html += `<tr>
                             <td>${idx + 1}</td>
-                            <td><span class="student-link" onclick="window.showDetail('${s.nama}')">${s.nama}</span></td>
+                            <td><span class="student-link" onclick="window.toggleDetail('${s.nama}')">${s.nama}</span></td>
                             <td>${s.kelas}</td>
                             <td><span class="jenjang-badge">${jenjangLabel}</span></td>
                             <td><strong>${s.rataRata.toFixed(2)}</strong></td>
                             <td><span class="rank-badge ${rankClass}">#${rankKelas}</span></td>
                             <td><span class="rank-badge jenjang">#${rankParalel}</span></td>
                             <td>${vsKelasDisplay}</td>
-                            <td><button class="btn-detail" onclick="window.showDetail('${s.nama}')"><i class="fas fa-eye"></i> Detail</button></td>
+                            <td><button class="btn-detail ${isOpen ? 'active' : ''}" onclick="window.toggleDetail('${s.nama}')"><i class="fas ${isOpen ? 'fa-chevron-up' : 'fa-chevron-down'}"></i> ${isOpen ? 'Tutup' : 'Detail'}</button></td>
                         </tr>`;
+
+                        // Detail row (expand di bawah)
+                        if (isOpen) {
+                            const detailHtml = buildDetailRow(s);
+                            html += `<tr class="detail-row"><td colspan="9"><div class="detail-content">${detailHtml}</div></td></tr>`;
+                        }
                     });
                     tbody.innerHTML = html;
+                }
+
+                function buildDetailRow(s) {
+                    const mapel = ['PAI', 'PKn', 'Indo', 'Math', 'IPA', 'IPS', 'English', 'SBK', 'Sport', 'ICT', 'Jawa'];
+                    let nilaiDetail = s.nilaiAsli.map((n, i) => {
+                        if (n > 0) return `<span class="mapel-tag">${mapel[i]}: ${n}</span>`;
+                        return null;
+                    }).filter(Boolean).join(' ');
+
+                    const siswaKelas = siswaData.value.filter(s2 => s2.kelas === s.kelas);
+                    const rataKelas = siswaKelas.reduce((sum, s2) => sum + s2.rataRata, 0) / siswaKelas.length;
+                    
+                    const siswaParalel = siswaData.value.filter(s2 => s2.jenjang === s.jenjang);
+                    const rataParalel = siswaParalel.reduce((sum, s2) => sum + s2.rataRata, 0) / siswaParalel.length;
+                    
+                    const selisihKelas = (s.rataRata - rataKelas).toFixed(1);
+                    const selisihParalel = (s.rataRata - rataParalel).toFixed(1);
+                    
+                    const predikat = s.rataRata >= 85 ? 'Sangat Baik' :
+                                    s.rataRata >= 75 ? 'Baik' :
+                                    s.rataRata >= 65 ? 'Cukup' : 'Perlu Bimbingan';
+
+                    let saran = '';
+                    if (s.rataRata >= 85) {
+                        saran = '🎯 Pertahankan prestasi! Ikuti olimpiade atau proyek penelitian untuk mengembangkan potensi.';
+                    } else if (s.rataRata >= 75) {
+                        saran = '📚 Tingkatkan pada mata pelajaran yang masih di bawah rata-rata. Fokus pada latihan soal dan diskusi.';
+                    } else if (s.rataRata >= 65) {
+                        saran = '📖 Perlu bimbingan intensif di beberapa mata pelajaran. Buat jadwal belajar teratur dan konsultasi dengan guru.';
+                    } else {
+                        saran = '🤝 Segera konsultasi dengan guru BK dan wali kelas. Perlu pendampingan khusus dan motivasi tambahan.';
+                    }
+
+                    const maxParalel = Math.max(...siswaParalel.map(s2 => s2.rataRata));
+                    const minParalel = Math.min(...siswaParalel.map(s2 => s2.rataRata));
+
+                    return `
+                        <h3><i class="fas fa-user-graduate"></i> Analisis: ${s.nama}</h3>
+                        <div class="detail-grid">
+                            <div class="info-box">
+                                <h4><i class="fas fa-chart-line" style="color:#c0392b;"></i> Akademik</h4>
+                                <p><strong>Rata-rata:</strong> ${s.rataRata.toFixed(2)} (${predikat})</p>
+                                <p><strong>Rank Kelas:</strong> #${s.rankKelas} dari ${siswaKelas.length} siswa</p>
+                                <p><strong>Rank Paralel:</strong> #${s.rankParalel} dari ${siswaParalel.length} siswa</p>
+                                <p><strong>Nilai per Mapel:</strong><br>${nilaiDetail || 'Tidak ada data'}</p>
+                            </div>
+                            <div class="info-box">
+                                <h4><i class="fas fa-lightbulb" style="color:#e67e22;"></i> Saran</h4>
+                                <ul class="suggestion-list">
+                                    <li>${saran}</li>
+                                    <li>Diskusikan dengan guru mata pelajaran yang nilainya rendah.</li>
+                                    <li>Gunakan metode belajar aktif (mind map, diskusi kelompok).</li>
+                                    <li>Libatkan orang tua dalam proses belajar.</li>
+                                </ul>
+                            </div>
+                            <div class="info-box" style="grid-column: 1 / -1;">
+                                <h4><i class="fas fa-balance-scale"></i> Perbandingan</h4>
+                                <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                                    <div><span class="highlight">Rata Kelas (${s.kelas})</span> : ${rataKelas.toFixed(2)} (${selisihKelas > 0 ? '⬆ +' : '⬇ '}${Math.abs(selisihKelas)} poin)</div>
+                                    <div><span class="highlight">Rata Paralel</span> : ${rataParalel.toFixed(2)} (${selisihParalel > 0 ? '⬆ +' : '⬇ '}${Math.abs(selisihParalel)} poin)</div>
+                                    <div><span class="highlight">Tertinggi Paralel</span> : ${maxParalel.toFixed(2)}</div>
+                                    <div><span class="highlight">Terendah Paralel</span> : ${minParalel.toFixed(2)}</div>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" style="width:${Math.min((s.rataRata / 100) * 100, 100)}%;"></div>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#7f6b58; margin-top:2px;">
+                                    <span>0</span>
+                                    <span>Posisi: ${s.rataRata.toFixed(2)}</span>
+                                    <span>100</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="close-detail-btn">
+                            <button class="btn-secondary" onclick="window.toggleDetail('${s.nama}')"><i class="fas fa-times"></i> Tutup</button>
+                        </div>
+                    `;
+                }
+
+                function toggleDetail(nama) {
+                    if (detailActive.value === nama) {
+                        detailActive.value = null;
+                    } else {
+                        detailActive.value = nama;
+                    }
+                    applyFilters();
                 }
 
                 function updateTop5() {
@@ -1138,7 +1218,7 @@
                         const cls = i === 0 ? 'top1' : i === 1 ? 'top2' : i === 2 ? 'top3' : '';
                         html += `<div class="rank-item ${cls}">
                             <span class="rank-num"><span class="medal">${medals[i]}</span></span>
-                            <span class="rank-name" onclick="window.showDetail('${s.nama}')">${s.nama}</span>
+                            <span class="rank-name" onclick="window.toggleDetail('${s.nama}')">${s.nama}</span>
                             <span class="rank-score">${s.rataRata.toFixed(2)}</span>
                         </div>`;
                     });
@@ -1164,7 +1244,7 @@
                         const medal = rank <= 3 ? medals[rank-1] : `${rank}.`;
                         html += `<div class="rank-item ${cls}">
                             <span class="rank-num">${medal}</span>
-                            <span class="rank-name" onclick="window.showDetail('${s.nama}')">${s.nama} <span style="font-size:0.7rem; color:#7f6b58;">(${s.kelas})</span></span>
+                            <span class="rank-name" onclick="window.toggleDetail('${s.nama}')">${s.nama} <span style="font-size:0.7rem; color:#7f6b58;">(${s.kelas})</span></span>
                             <span class="rank-score">${s.rataRata.toFixed(2)}</span>
                         </div>`;
                     });
@@ -1172,91 +1252,10 @@
                     container.innerHTML = html;
                 }
 
-                function showDetail(nama) {
-                    const siswa = siswaData.value.find(s => s.nama === nama);
-                    if (!siswa) return;
-                    selectedSiswa.value = siswa;
-                    detailActive.value = true;
-                    document.getElementById('detailPanel').classList.add('active');
-                    document.getElementById('detailNama').innerText = siswa.nama;
-
-                    const siswaKelas = siswaData.value.filter(s => s.kelas === siswa.kelas);
-                    const rataKelas = siswaKelas.reduce((sum, s) => sum + s.rataRata, 0) / siswaKelas.length;
-                    
-                    const siswaParalel = siswaData.value.filter(s => s.jenjang === siswa.jenjang);
-                    const rataParalel = siswaParalel.reduce((sum, s) => sum + s.rataRata, 0) / siswaParalel.length;
-                    
-                    const selisihKelas = (siswa.rataRata - rataKelas).toFixed(1);
-                    const selisihParalel = (siswa.rataRata - rataParalel).toFixed(1);
-                    
-                    const predikat = siswa.rataRata >= 85 ? 'Sangat Baik' :
-                                    siswa.rataRata >= 75 ? 'Baik' :
-                                    siswa.rataRata >= 65 ? 'Cukup' : 'Perlu Bimbingan';
-
-                    const mapel = ['PAI', 'PKn', 'Indo', 'Math', 'IPA', 'IPS', 'English', 'SBK', 'Sport', 'ICT', 'Jawa'];
-                    let nilaiDetail = siswa.nilaiAsli.map((n, i) => {
-                        if (n > 0) return `${mapel[i]}: ${n}`;
-                        return null;
-                    }).filter(Boolean).join(' | ');
-
-                    document.getElementById('analisisAkademik').innerHTML = `
-                        <p><strong>Rata-rata:</strong> ${siswa.rataRata.toFixed(2)} (${predikat})</p>
-                        <p><strong>Rank Kelas:</strong> #${siswa.rankKelas} dari ${siswaKelas.length} siswa</p>
-                        <p><strong>Rank Paralel (Kelas ${siswa.jenjang}):</strong> #${siswa.rankParalel} dari ${siswaParalel.length} siswa</p>
-                        <p><strong>Nilai per Mapel:</strong><br><span style="font-size:0.85rem;">${nilaiDetail || 'Tidak ada data'}</span></p>
-                        <p><strong>Jenjang:</strong> Kelas ${siswa.jenjang}</p>
-                    `;
-
-                    let saran = '';
-                    if (siswa.rataRata >= 85) {
-                        saran = '🎯 Pertahankan prestasi! Ikuti olimpiade atau proyek penelitian untuk mengembangkan potensi.';
-                    } else if (siswa.rataRata >= 75) {
-                        saran = '📚 Tingkatkan pada mata pelajaran yang masih di bawah rata-rata. Fokus pada latihan soal dan diskusi.';
-                    } else if (siswa.rataRata >= 65) {
-                        saran = '📖 Perlu bimbingan intensif di beberapa mata pelajaran. Buat jadwal belajar teratur dan konsultasi dengan guru.';
-                    } else {
-                        saran = '🤝 Segera konsultasi dengan guru BK dan wali kelas. Perlu pendampingan khusus dan motivasi tambahan.';
-                    }
-                    document.getElementById('saranPengembangan').innerHTML = `
-                        <ul class="suggestion-list">
-                            <li>${saran}</li>
-                            <li>Diskusikan dengan guru mata pelajaran yang nilainya rendah.</li>
-                            <li>Gunakan metode belajar aktif (mind map, diskusi kelompok, latihan soal).</li>
-                            <li>Libatkan orang tua dalam proses belajar untuk memberikan dukungan.</li>
-                        </ul>
-                    `;
-
-                    const maxParalel = Math.max(...siswaParalel.map(s => s.rataRata));
-                    const minParalel = Math.min(...siswaParalel.map(s => s.rataRata));
-
-                    document.getElementById('perbandinganNilai').innerHTML = `
-                        <div style="display:flex; flex-wrap:wrap; gap:16px;">
-                            <div><span class="highlight">Rata-rata Kelas (${siswa.kelas})</span> : ${rataKelas.toFixed(2)} (${selisihKelas > 0 ? '⬆ +' : '⬇ '}${Math.abs(selisihKelas)} poin)</div>
-                            <div><span class="highlight">Rata-rata Paralel (Kelas ${siswa.jenjang})</span> : ${rataParalel.toFixed(2)} (${selisihParalel > 0 ? '⬆ +' : '⬇ '}${Math.abs(selisihParalel)} poin)</div>
-                            <div><span class="highlight">Nilai Tertinggi Paralel</span> : ${maxParalel.toFixed(2)}</div>
-                            <div><span class="highlight">Nilai Terendah Paralel</span> : ${minParalel.toFixed(2)}</div>
-                            <div style="width:100%; margin-top:8px;">
-                                <div style="background:#f0e4d8; height:8px; border-radius:10px; overflow:hidden;">
-                                    <div style="height:100%; width:${Math.min((siswa.rataRata / 100) * 100, 100)}%; background:linear-gradient(90deg,#e67e22,#c0392b); border-radius:10px;"></div>
-                                </div>
-                                <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#7f6b58; margin-top:4px;">
-                                    <span>0</span>
-                                    <span>Posisi siswa: ${siswa.rataRata.toFixed(2)}</span>
-                                    <span>100</span>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }
-
-                function tutupDetail() {
-                    detailActive.value = false;
-                    document.getElementById('detailPanel').classList.remove('active');
-                }
-
                 function resetFilter() {
                     kelasFilter.value = 'all';
                     searchQuery.value = '';
+                    detailActive.value = null;
                     applyFilters();
                 }
 
@@ -1270,14 +1269,12 @@
                     kelasFilter,
                     searchQuery,
                     detailActive,
-                    selectedSiswa,
                     kelasList,
                     topKelas,
                     paralelJenjang,
                     applyFilters,
                     resetFilter,
-                    showDetail,
-                    tutupDetail,
+                    toggleDetail,
                     updateTop5,
                     updateParalel,
                     initData
@@ -1287,10 +1284,11 @@
 
         app.mount('#app');
 
-        window.showDetail = (nama) => {
+        // Expose ke global untuk onclick
+        window.toggleDetail = (nama) => {
             const appInstance = app._instance;
             if (appInstance) {
-                appInstance.proxy.showDetail(nama);
+                appInstance.proxy.toggleDetail(nama);
             }
         };
     </script>
