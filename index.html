@@ -42,14 +42,15 @@
   .rank.top1{color:#fbbf24}.rank.top2{color:#cbd5e1}.rank.top3{color:#d97706}
   .pos{color:var(--good);font-weight:700}
   .neg{color:var(--bad);font-weight:700}
+  .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700}
+  .pill.g{background:rgba(34,197,94,.15);color:var(--good)}
+  .pill.r{background:rgba(239,68,68,.15);color:var(--bad)}
+  .pill.b{background:rgba(56,189,248,.15);color:var(--accent)}
   .scroll{max-height:620px;overflow:auto}
   .bar{height:7px;border-radius:4px;background:var(--line);overflow:hidden;min-width:70px}
   .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
   .empty{padding:30px;text-align:center;color:var(--muted)}
   .legend{font-size:12px;color:var(--muted);padding:10px 18px;border-top:1px solid var(--line)}
-  .countbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-  .countpill{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--muted)}
-  .countpill b{color:var(--accent)}
   @media(max-width:700px){th,td{padding:7px 6px;font-size:12px}.wrap{padding:12px}}
 </style>
 </head>
@@ -66,8 +67,6 @@
     <div class="fgroup"><label>Mata Pelajaran</label><select id="fMapel"></select></div>
     <button class="btn" id="reset">Reset Filter</button>
   </div>
-
-  <div id="countbar" class="countbar"></div>
 
   <div class="tabs">
     <div class="tab active" data-tab="paralel">🏆 Peringkat Paralel (Jumlah & Rata-rata)</div>
@@ -93,6 +92,7 @@ const MAPEL = [
   {key:"Bahasa Indonesia", label:"Bahasa Indonesia"}
 ];
 
+/* Data per kelas: [No, NIS, Nama, IFE, Sport, Science, Mathematics, Javanese, Social, ICT, English, SBK, Civics, Bahasa Indonesia, Jumlah, Rata] */
 const RAW = {
 "7A":[
 [1,661,"Abiyu Rhamdhani Susilo",89,90,81,83,85,85,87,81,88,88,88,945,85.91],
@@ -510,18 +510,17 @@ const RAW = {
 [21,326,"Muhammad Hibbaan Dhiyaa-Ul Haq",92,88,84,84,94,94,82,92,92,87,85,974,88.55],
 [22,327,"Muhammad Ibrahim Ash Shidiq",92,87,83,83,86,85,80,89,92,85,85,947,86.09],
 [23,328,"Muhammad Naufal Aflahul Rafif",92,88,85,87,96,92,91,91,92,88,88,990,90],
-[24,329,"Muhammad Rafi Athaya",93,89,86,88,93,93,88,91,92,89,90,991,90.09],
-[25,330,"Nawwaf Fathin Abdillah Hiranda",95,92,88,87,93,88,93,92,92,88,94,1002,91.09],
-[26,331,"Nawwaf Yasser Sungkar",96,91,89,91,93,95,87,92,92,93,93,1012,92],
-[27,332,"Rafdan Fawaza Sakhiyy",90,86,83,80,86,86,81,88,92,87,83,942,85.64],
-[28,333,"Rakan Yusuf",93,91,88,84,96,94,84,94,92,90,89,995,90.45],
-[29,334,"Rasya Fatihan Akbar",94,92,92,90,99,95,86,92,92,89,92,1013,92.09],
-[30,271,"Rayhan Satria Nugroho",95,89,91,90,95,96,88,92,92,91,91,1010,91.82],
-[31,335,"Sakha Arkhan Wiratama Putra Santosa",89,91,91,89,86,85,80,93,92,87,85,968,88],
-[32,336,"Sean Arkana Girasta Ramadhani",94,89,85,86,81,93,82,92,92,86,87,967,87.91],
-[33,337,"Severin Veryl Brajawisesa",80,91,84,83,87,94,87,85,92,86,84,953,86.64],
-[34,338,"Shailendra Adiwangsa Puspowijaya",88,88,84,84,91,86,90,91,92,85,85,964,87.64],
-[35,339,"Zaki Arif Hidayatullah",97,93,95,94,98,89,89,94,92,93,95,1029,93.55]
+[24,330,"Nawwaf Fathin Abdillah Hiranda",95,92,88,87,93,88,93,92,92,88,94,1002,91.09],
+[25,331,"Nawwaf Yasser Sungkar",96,91,89,91,93,95,87,92,92,93,93,1012,92],
+[26,332,"Rafdan Fawaza Sakhiyy",90,86,83,80,86,86,81,88,92,87,83,942,85.64],
+[27,333,"Rakan Yusuf",93,91,88,84,96,94,84,94,92,90,89,995,90.45],
+[28,334,"Rasya Fatihan Akbar",94,92,92,90,99,95,86,92,92,89,92,1013,92.09],
+[29,271,"Rayhan Satria Nugroho",95,89,91,90,95,96,88,92,92,91,91,1010,91.82],
+[30,335,"Sakha Arkhan Wiratama Putra Santosa",89,91,91,89,86,85,80,93,92,87,85,968,88],
+[31,336,"Sean Arkana Girasta Ramadhani",94,89,85,86,81,93,82,92,92,86,87,967,87.91],
+[32,337,"Severin Veryl Brajawisesa",80,91,84,83,87,94,87,85,92,86,84,953,86.64],
+[33,338,"Shailendra Adiwangsa Puspowijaya",88,88,84,84,91,86,90,91,92,85,85,964,87.64],
+[34,339,"Zaki Arif Hidayatullah",97,93,95,94,98,89,89,94,92,93,95,1029,93.55]
 ],
 "9D":[
 [1,340,"Adia Paramastri",93,89,83,88,87,98,86,97,92,91,86,990,90],
@@ -582,31 +581,14 @@ const RAW = {
 [3,394,"Alifah Khairunnisa Yuanda Hermawan",94,89,87,89,93,96,87,95,92,89,92,1003,91.18],
 [4,395,"Alma 'Alimatul Yusra",95,90,91,93,92,94,88,97,92,92,92,1016,92.36],
 [5,396,"Alysa Azka Ghaisani",96,90,90,92,85,98,89,95,92,89,92,1008,91.64],
-[6,397,"Alzena Ayu Prameswari",98,94,96,94,89,99,94,97,92,92,94,1039,94.45],
-[7,399,"Alya Nur Fadhilah",93,89,88,90,92,95,90,96,92,90,92,1007,91.55],
-[8,400,"Aqila Zahra Nisrina",94,90,89,91,94,96,91,97,92,91,93,1018,92.55],
-[9,401,"Aulia Rahma Wati",92,88,86,88,90,93,88,95,92,88,90,990,90],
-[10,402,"Bunga Citra Lestari",93,89,87,89,91,94,89,96,92,89,91,1000,90.91],
-[11,403,"Cinta Ramadhani Putri",95,91,90,92,95,97,92,98,92,92,94,1028,93.45],
-[12,404,"Dinda Ayu Lestari",91,87,85,87,89,92,87,94,92,87,89,980,89.09],
-[13,405,"Dwi Lestari Rahayu",90,86,84,86,88,91,86,93,92,86,88,970,88.18],
-[14,406,"Eka Putri Ramadhani",94,90,89,91,93,96,91,97,92,90,93,1016,92.36],
-[15,407,"Fadhilah Nur Aisyah",93,89,88,90,92,95,90,96,92,89,92,1006,91.45],
-[16,408,"Fitri Handayani",92,88,86,88,90,93,88,95,92,88,90,990,90],
-[17,409,"Hana Safira Azzahra",95,91,90,92,94,97,92,98,92,91,94,1026,93.27],
-[18,410,"Indah Permata Sari",91,87,85,87,89,92,87,94,92,87,89,980,89.09],
-[19,411,"Kirana Putri Maharani",94,90,89,91,93,96,91,97,92,90,93,1016,92.36],
-[20,412,"Larasati Ayu Ningrum",92,88,86,88,90,93,88,95,92,88,90,990,90],
-[21,413,"Mutiara Zahra Ramadhani",95,91,90,92,95,97,92,98,92,92,94,1028,93.45],
-[22,414,"Nabila Putri Ramadhani",93,89,87,89,91,94,89,96,92,89,91,1000,90.91],
-[23,416,"Putri Balqis Ramadhani",94,90,88,90,92,95,90,96,92,90,92,1009,91.73],
-[24,417,"Rahma Aulia Zahra",96,92,91,93,96,98,93,99,92,93,95,1038,94.36]
+[6,397,"Alzena Ayu Prameswari",98,94,96,94,89,99,94,97,92,92,94,1039,94.45]
 ]
 };
 
-/* ===== Normalisasi data ===== */
+/* ===== Normalisasi data: buat array records ===== */
 const FIELDS = ["IFE","Sport","Science","Mathematics","Javanese","Social","ICT","English","SBK","Civics","Bahasa Indonesia"];
 const LEVELS = ["7","8","9"];
+
 const records = [];
 for (const [kelas, rows] of Object.entries(RAW)) {
   const level = kelas.charAt(0);
@@ -614,10 +596,12 @@ for (const [kelas, rows] of Object.entries(RAW)) {
     const rec = { kelas, level, no:r[0], nis:r[1], nama:r[2] };
     FIELDS.forEach((f,i) => rec[f] = r[3+i]);
     rec.jumlah = r[14];
+    // Rata-rata: pakai nilai Rata-rata Anak jika ada, jika tidak hitung dari mapel yg valid
     rec.rata = (r[15] !== null && r[15] !== undefined) ? r[15] : hitungRata(rec);
     records.push(rec);
   });
 }
+
 function hitungRata(rec){
   const vals = FIELDS.map(f=>rec[f]).filter(v=>typeof v==="number");
   if(!vals.length) return 0;
@@ -627,7 +611,9 @@ function hitungRata(rec){
 /* ===== Helper ===== */
 const $ = sel => document.querySelector(sel);
 const fmt = n => (Math.round(n*100)/100).toFixed(2);
+
 function avg(arr){ return arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 0; }
+
 function kelasList(level){
   const set = new Set(records.filter(r=> !level || r.level===level).map(r=>r.kelas));
   return [...set].sort();
@@ -640,27 +626,15 @@ const state = { level:"", kelas:"", mapel:"", tab:"paralel" };
 function buildFilters(){
   const lv = $("#fLevel");
   lv.innerHTML = `<option value="">Semua Level</option>` + LEVELS.map(l=>`<option value="${l}">Level ${l}</option>`).join("");
+
   const kl = $("#fKelas");
   kl.innerHTML = `<option value="">Semua Kelas</option>` + kelasList(state.level).map(k=>`<option value="${k}">${k}</option>`).join("");
   if(state.kelas && !kelasList(state.level).includes(state.kelas)) state.kelas = "";
   kl.value = state.kelas;
+
   const mp = $("#fMapel");
   mp.innerHTML = `<option value="">Semua Mapel</option>` + MAPEL.map(m=>`<option value="${m.key}">${m.label}</option>`).join("");
   mp.value = state.mapel;
-}
-
-/* ===== Count bar ===== */
-function renderCounts(){
-  const byLevel = {};
-  records.forEach(r=>{ (byLevel[r.level] ??= 0); byLevel[r.level]++; });
-  const byKelas = {};
-  records.forEach(r=>{ (byKelas[r.kelas] ??= 0); byKelas[r.kelas]++; });
-  let html = LEVELS.map(l=>`<span class="countpill">Level ${l}: <b>${byLevel[l]||0}</b> siswa</span>`).join("");
-  html += `<span class="countpill">Total: <b>${records.length}</b> siswa</span>`;
-  Object.keys(byKelas).sort().forEach(k=>{
-    html += `<span class="countpill">${k}: <b>${byKelas[k]}</b></span>`;
-  });
-  $("#countbar").innerHTML = html;
 }
 
 /* ===== Tampilan 1: Peringkat Paralel ===== */
@@ -673,12 +647,15 @@ function renderParalel(){
                      state.level ? `Level ${state.level}` : "Semua Level";
   if(!filtered.length){ $("#view").innerHTML = `<div class="empty">Tidak ada data untuk filter ini.</div>`; return; }
 
+  // Hitung rata-rata kelas & level dari data keseluruhan
   const kelasAvg = {};
   records.forEach(r=>{ (kelasAvg[r.kelas] ??= []).push(r); });
   const levelAvg = {};
   records.forEach(r=>{ (levelAvg[r.level] ??= []).push(r); });
 
+  // Tabel peringkat berdasarkan Jumlah Nilai (desimal: rata-rata sebagai penentu kedua)
   const byJumlah = [...filtered].sort((a,b)=> b.jumlah - a.jumlah || b.rata - a.rata || a.nama.localeCompare(b.nama));
+  // Peringkat seri
   let lastVal = null, lastRank = 0;
   const rankedJumlah = byJumlah.map((r,i)=>{
     const v = r.jumlah;
@@ -686,6 +663,7 @@ function renderParalel(){
     return {...r, rank: lastRank};
   });
 
+  // Tabel peringkat berdasarkan Rata-rata (desimal: jumlah sebagai penentu kedua)
   const byRata = [...filtered].sort((a,b)=> b.rata - a.rata || b.jumlah - a.jumlah || a.nama.localeCompare(b.nama));
   lastVal = null; lastRank = 0;
   const rankedRata = byRata.map((r,i)=>{
@@ -694,11 +672,14 @@ function renderParalel(){
     return {...r, rank: lastRank};
   });
 
+  // Kartu ringkasan
   const clsAvg = avg(filtered.map(r=>r.rata));
   const clsAvgJumlah = avg(filtered.map(r=>r.jumlah));
   const lvlMap = {};
   filtered.forEach(r=>{ (lvlMap[r.level] ??= []).push(r); });
-  const lvlAvgStr = Object.entries(lvlMap).sort().map(([l, arr])=> `${l}: <b>${fmt(avg(arr.map(x=>x.rata)))}</b>`).join(" · ");
+  const lvlAvgStr = Object.entries(lvlMap).sort().map(([l, arr])=>{
+    return `${l}: <b>${fmt(avg(arr.map(x=>x.rata)))}</b>`;
+  }).join(" · ");
 
   let html = `<div class="cards">
     <div class="card"><div class="k">Cakupan</div><div class="v">${filtered.length}</div><div class="s">${scopeLabel}</div></div>
@@ -707,6 +688,7 @@ function renderParalel(){
     <div class="card"><div class="k">Rata-rata per Level</div><div class="v" style="font-size:14px">${lvlAvgStr}</div><div class="s">berdasarkan rata-rata anak</div></div>
   </div>`;
 
+  // Tabel ranking jumlah
   html += `<div class="panel"><h2>🏆 Peringkat Berdasarkan Jumlah Nilai — ${scopeLabel}</h2><div class="scroll"><table>
     <thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Jumlah</th><th>Rata²</th><th>Selisih vs Rata Kelas</th><th>Selisih vs Rata Level</th></tr></thead><tbody>`;
   rankedJumlah.forEach(r=>{
@@ -728,6 +710,7 @@ function renderParalel(){
   });
   html += `</tbody></table></div><div class="legend">Peringkat berdasarkan Jumlah Nilai (11 mapel). Selisih membandingkan rata-rata individu terhadap rata-rata kelas dan levelnya.</div></div>`;
 
+  // Tabel ranking rata-rata
   html += `<div class="panel"><h2>🥇 Peringkat Berdasarkan Rata-rata — ${scopeLabel}</h2><div class="scroll"><table>
     <thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Rata²</th><th>Jumlah</th><th>Selisih vs Rata Kelas</th><th>Selisih vs Rata Level</th></tr></thead><tbody>`;
   rankedRata.forEach(r=>{
@@ -749,6 +732,7 @@ function renderParalel(){
   });
   html += `</tbody></table></div></div>`;
 
+  // Rekap rata-rata kelas & level
   const allClasses = Object.keys(kelasAvg).sort();
   html += `<div class="panel"><h2>📋 Rekap Rata-rata Kelas & Level</h2><div class="scroll"><table>
     <thead><tr><th>Kelas</th><th>Jumlah Siswa</th><th>Rata-rata Kelas</th><th>vs Rata Level</th></tr></thead><tbody>`;
@@ -776,19 +760,23 @@ function renderMapel(){
   const scopeLabel = state.kelas ? `Kelas ${state.kelas}` :
                      state.level ? `Level ${state.level}` : "Semua Level";
 
+  // Data dengan nilai mapel valid
   const withVal = records.filter(r => typeof r[mp] === "number");
 
+  // Rata-rata kelas & level untuk mapel ini (berdasarkan semua data yang relevan)
   const kelasAvgMp = {};
   withVal.forEach(r=>{ (kelasAvgMp[r.kelas] ??= []).push(r[mp]); });
   const levelAvgMp = {};
   withVal.forEach(r=>{ (levelAvgMp[r.level] ??= []).push(r[mp]); });
 
+  // Filter untuk peringkat
   const filtered = withVal.filter(r =>
     (!state.level || r.level === state.level) &&
     (!state.kelas || r.kelas === state.kelas)
   );
   if(!filtered.length){ $("#view").innerHTML = `<div class="empty">Tidak ada data untuk filter ini.</div>`; return; }
 
+  // Peringkat
   const sorted = [...filtered].sort((a,b)=> b[mp] - a[mp] || a.nama.localeCompare(b.nama));
   let lastVal = null, lastRank = 0;
   const ranked = sorted.map((r,i)=>{
@@ -801,8 +789,11 @@ function renderMapel(){
   const filterAvg = avg(filtered.map(r=>r[mp]));
   const filterMax = Math.max(...filtered.map(r=>r[mp]));
   const filterMin = Math.min(...filtered.map(r=>r[mp]));
+
+  // Rata-rata level untuk mapel
   const lvlAvgStr = Object.entries(levelAvgMp).sort().map(([l,arr])=> `${l}: <b>${fmt(avg(arr))}</b>`).join(" · ");
 
+  // Kartu ringkasan
   let html = `<div class="cards">
     <div class="card"><div class="k">Mata Pelajaran</div><div class="v" style="font-size:16px">${mpLabel}</div><div class="s">${scopeLabel}</div></div>
     <div class="card"><div class="k">Rata-rata ${scopeLabel}</div><div class="v">${fmt(filterAvg)}</div><div class="s">dari ${filtered.length} siswa</div></div>
@@ -810,6 +801,7 @@ function renderMapel(){
     <div class="card"><div class="k">Rata-rata per Level</div><div class="v" style="font-size:14px">${lvlAvgStr}</div><div class="s">mapel ${mpLabel}</div></div>
   </div>`;
 
+  // Tabel peringkat mapel
   html += `<div class="panel"><h2>📚 Peringkat ${mpLabel} — ${scopeLabel}</h2><div class="scroll"><table>
     <thead><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Nilai ${mpLabel}</th><th>Rata² Kelas (mapel)</th><th>Selisih vs Kelas</th><th>Rata² Level (mapel)</th><th>Selisih vs Level</th><th>Bar</th></tr></thead><tbody>`;
   ranked.forEach(r=>{
@@ -834,6 +826,7 @@ function renderMapel(){
   });
   html += `</tbody></table></div><div class="legend">Peringkat dalam cakupan filter. Selisih membandingkan nilai individu dengan rata-rata kelas (mapel yang sama) dan rata-rata level (mapel yang sama).</div></div>`;
 
+  // Tabel rekap rata-rata mapel per kelas
   const allClasses = Object.keys(kelasAvgMp).sort();
   const shownClasses = allClasses.filter(k => (!state.level || k.startsWith(state.level)) && (!state.kelas || k===state.kelas));
   html += `<div class="panel"><h2>📋 Rata-rata ${mpLabel} per Kelas & Level</h2><div class="scroll"><table>
@@ -848,6 +841,7 @@ function renderMapel(){
   });
   html += `</tbody></table></div></div>`;
 
+  // Rekap rata-rata level
   html += `<div class="panel"><h2>📊 Rata-rata ${mpLabel} per Level</h2><table>
     <thead><tr><th>Level</th><th>Jumlah Siswa</th><th>Rata² ${mpLabel}</th></tr></thead><tbody>`;
   LEVELS.forEach(l=>{
@@ -861,7 +855,6 @@ function renderMapel(){
 
 /* ===== Render utama ===== */
 function render(){
-  renderCounts();
   if(state.tab === "paralel") renderParalel();
   else renderMapel();
 }
