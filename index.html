@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papan peringkat nilai</title>
+<meta name="claude:search" content="A responsive grade ranking board for junior-high classes. Filter by school year, semester, grade level and class to see parallel ranks within each level, per-subject ranks, and how each student compares with the class average and the level average. Leaderboard, class heat table and a student profile with per-subject dot plots. Also known as a report-card or score dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#view">Lewati ke isi</a>
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="eyebrow">Leger akhir semua mapel · SAS</p>
+      <h1>Papan peringkat nilai</h1>
+      <p class="hero-sub" id="heroSub">Memuat data nilai…</p>
+    </div>
+    <dl class="hero-stats" id="heroStats" aria-label="Ringkasan data"></dl>
+  </div>
+</header>
+
+<section class="filters" aria-label="Filter">
+  <div class="wrap filters-in" id="filters"></div>
+</section>
+
+<nav class="tabs" aria-label="Tampilan">
+  <div class="wrap tabs-in" id="tabs" role="tablist"></div>
+</nav>
+
+<main class="wrap" id="view" tabindex="-1">
+  <div class="loading" id="loading">Memuat data nilai…</div>
+</main>
+
+<footer class="wrap foot" id="foot"></footer>
+
+<div id="tip" role="tooltip" hidden></div>
+<div id="overlay" class="overlay" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
